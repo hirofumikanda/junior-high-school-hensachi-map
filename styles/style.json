@@ -1,0 +1,116 @@
+{
+  "version": 8,
+  "sources": {
+    "prefectures": {
+      "type": "vector",
+      "url": "pmtiles:///junior-high-school-hensachi-map/data/prefectures.pmtiles",
+      "minzoom": 4,
+      "maxzoom": 8,
+      "attribution": "<a href='https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html' target='_blank'>国土数値情報（行政区域）</a>"
+    },
+    "cities": {
+      "type": "vector",
+      "url": "pmtiles:///junior-high-school-hensachi-map/data/cities.pmtiles",
+      "minzoom": 8,
+      "maxzoom": 14,
+      "attribution": "<a href='https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html' target='_blank'>国土数値情報（行政区域）</a>"
+    },
+    "city_labels": {
+      "type": "vector",
+      "url": "pmtiles:///junior-high-school-hensachi-map/data/city_labels.pmtiles",
+      "minzoom": 8,
+      "maxzoom": 14,
+      "attribution": "<a href='https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2025.html' target='_blank'>国土数値情報（行政区域）</a>"
+    },
+    "junior_high_school_hensachi": {
+      "type": "geojson",
+      "data": "data/junior_high_school_hensachi.geojson",
+      "attribution": "<a href='https://manabi.benesse.ne.jp/daigaku/hensachi/kokkoritsudai_index.html' target='_blank'>© Benesse Corporation</a>"
+    }
+  },
+  "glyphs": "font/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "prefectures",
+      "type": "fill",
+      "source": "prefectures",
+      "source-layer": "prefectures",
+      "paint": {
+        "fill-color": "#f2efe9"
+      },
+      "minzoom": 4
+    },
+    {
+      "id": "cities",
+      "type": "fill",
+      "source": "cities",
+      "source-layer": "cities",
+      "paint": {
+        "fill-color": "#f2efe9",
+        "fill-outline-color": "#bcb9b6"
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "prefecture-boundaries",
+      "type": "line",
+      "source": "prefectures",
+      "source-layer": "prefectures",
+      "paint": {
+        "line-color": "#7c7976"
+      },
+      "minzoom": 4
+    },
+    {
+      "id": "city_labels",
+      "type": "symbol",
+      "source": "city_labels",
+      "source-layer": "city_labels",
+      "layout": {
+        "text-field": ["coalesce", ["get", "ku"], ["get", "city"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 9.5
+      },
+      "paint": {
+        "text-color": "#bcb9b6"
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "junior_high_school_hensachi",
+      "type": "symbol",
+      "source": "junior_high_school_hensachi",
+      "layout": {
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-variable-anchor": ["top", "bottom", "right", "left"],
+        "text-radial-offset": 0.9,
+        "icon-image": [
+          "step",
+          ["get", "min_hensachi"],
+          "F",
+          40,
+          "E",
+          45,
+          "D",
+          50,
+          "C",
+          55,
+          "B",
+          60,
+          "A",
+          65,
+          "S",
+          70,
+          "SS"
+        ],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.03, 8, 0.08],
+        "icon-allow-overlap": true,
+        "symbol-placement": "point",
+        "symbol-sort-key": ["-", ["get", "min_hensachi"]]
+      },
+      "minzoom": 4
+    }
+  ]
+}
