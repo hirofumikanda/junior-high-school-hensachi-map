@@ -12,6 +12,8 @@
 - 地図左上のスライダーで「偏差値フィルター」：指定した偏差値以上の学校のみを地図上に表示
 - 地図左下に凡例表示
 
+## デモ
+[GitHub Pagesで公開中](https://hirofumikanda.github.io/junior-high-school-hensachi-map/)
 
 ## 使い方
 
